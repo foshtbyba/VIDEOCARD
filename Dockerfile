@@ -20,10 +20,10 @@ RUN git clone --depth 1 https://github.com/bytedance/LatentSync.git /app/LatentS
 
 WORKDIR /app/LatentSync
 
-RUN sed -i '/^gradio/d' requirements.txt && \
+RUN sed -i '/^gradio/d; s/mediapipe==0\.10\.11/mediapipe==0.10.21/' requirements.txt && \
     pip install --no-cache-dir --upgrade pip setuptools wheel && \
     pip install --no-cache-dir cython numpy==1.26.4 && \
-    pip install --no-cache-dir --ignore-installed blinker -r requirements.txt && \
+    pip install --no-cache-dir -r requirements.txt && \
     pip install --no-cache-dir runpod requests
 
 RUN huggingface-cli download ByteDance/LatentSync-1.6 whisper/tiny.pt --local-dir checkpoints && \
